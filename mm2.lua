@@ -1,14 +1,10 @@
-﻿-- Murder Mystery 2 | ESP + Anti-Fling + Fling GUI + Gun ESP + Auto Kill
--- ВСТАВЬ В ЭКЗЕКЬЮТОР
--- INSERT - меню | F5 - ESP | F6 - Anti-Fling | F7 - Fling GUI | F8 - TP to Gun | F9 - Auto Kill
-
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local Camera = workspace.CurrentCamera
 local LocalPlayer = Players.LocalPlayer
 
--- ===== НАСТРОЙКИ =====
+
 local ESPEnabled = true
 local AntiFlingEnabled = true
 local GunESPEnabled = true
@@ -30,7 +26,7 @@ local sheriffDead = false
 local killLoop = nil
 local gunCheckTimer = 0
 
--- ===== УДАЛЯЕМ СТАРЫЙ GUI =====
+
 local function CleanupGUI()
     local oldGui = LocalPlayer.PlayerGui:FindFirstChild("ESP_GUI")
     if oldGui then
@@ -39,7 +35,7 @@ local function CleanupGUI()
 end
 CleanupGUI()
 
--- ===== СОЗДАНИЕ ОСНОВНОГО GUI =====
+
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name = "ESP_GUI"
 ScreenGui.ResetOnSpawn = false
@@ -64,7 +60,7 @@ Stroke.Thickness = 1
 Stroke.Transparency = 0.5
 Stroke.Parent = MainFrame
 
--- Заголовок
+
 local TitleBar = Instance.new("Frame")
 TitleBar.Size = UDim2.new(1, 0, 0, 30)
 TitleBar.BackgroundColor3 = Color3.fromRGB(30, 30, 55)
@@ -102,14 +98,14 @@ local CloseCorner = Instance.new("UICorner")
 CloseCorner.CornerRadius = UDim.new(0, 5)
 CloseCorner.Parent = CloseBtn
 
--- Содержимое
+
 local Content = Instance.new("Frame")
 Content.Size = UDim2.new(1, -16, 1, -42)
 Content.Position = UDim2.new(0, 8, 0, 38)
 Content.BackgroundTransparency = 1
 Content.Parent = MainFrame
 
--- Кнопка ESP
+
 local EspButton = Instance.new("TextButton")
 EspButton.Size = UDim2.new(1, 0, 0, 24)
 EspButton.BackgroundColor3 = Color3.fromRGB(0, 180, 80)
@@ -267,7 +263,7 @@ local function StartAntiFling()
     end)
 end
 
--- ===== ПОИСК ШЕРИФА =====
+
 local function CheckSheriffStatus()
     sheriffDead = false
     for _, player in pairs(Players:GetPlayers()) do
